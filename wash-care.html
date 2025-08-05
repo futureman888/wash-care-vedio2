@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wash Care Video Selector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a237e, #4a148c, #880e4f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #1a237e, #4a148c, #880e4f);
+            border-radius: 2px;
+        }
+        
+        h1 {
+            color: #1a237e;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            color: #4a148c;
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+        
+        .language-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .language-btn {
+            padding: 22px;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0);
+        }
+        
+        .language-btn:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .language-btn:active {
+            transform: translateY(0);
+        }
+        
+        .language-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .language-btn:hover::after {
+            opacity: 1;
+        }
+        
+        .english {
+            background: linear-gradient(135deg, #3f51b5, #303f9f);
+            color: white;
+        }
+        
+        .french {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+            color: white;
+        }
+        
+        .arabic {
+            background: linear-gradient(135deg, #009688, #00796b);
+            color: white;
+            direction: rtl;
+        }
+        
+        .flag {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+        }
+        
+        .info {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+        
+        .info h3 {
+            color: #1a237e;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .info p {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        .qr-container {
+            margin: 25px auto;
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        #qrcode {
+            width: 170px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .qr-text {
+            color: #4a148c;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .footer {
+            margin-top: 25px;
+            color: #666;
+            font-size: 0.95rem;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .language-btn {
+                font-size: 1.3rem;
+                padding: 20px;
+            }
+            
+            .flag {
+                font-size: 2rem;
+            }
+        }
+        
+        .video-icon {
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+        
+        .qr-placeholder {
+            width: 170px;
+            height: 170px;
+            background: #f5f5f5;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WASH CARE VIDEO</h1>
+            <div class="subtitle">PLEASE CHOOSE</div>
+        </div>
+        
+        <div class="language-container">
+            <button class="language-btn english" onclick="redirectTo('https://www.youtube.com/watch?v=dQw4w9WgXcQ')">
+                <span class="flag">🇬🇧</span>
+                <span>English</span>
+                <span class="video-icon">▶️</span>
+            </button>
+            
+            <button class="language-btn french" onclick="redirectTo('https://www.youtube.com/watch?v=dQw4w9WgXcQ')">
+                <span class="flag">🇫🇷</span>
+                <span>Français</span>
+                <span class="video-icon">▶️</span>
+            </button>
+            
+            <button class="language-btn arabic" onclick="redirectTo('https://www.youtube.com/watch?v=dQw4w9WgXcQ')">
+                <span class="flag">🇸🇦</span>
+                <span class="video-icon">▶️</span>
+                <span>العربية</span>
+            </button>
+        </div>
+        
+        <div class="info">
+            <h3>How to Use</h3>
+            <p>1. Scan the QR code to access this page</p>
+            <p>2. Select your preferred language</p>
+            <p>3. You will be redirected to the wash care video</p>
+            <p>4. Enjoy the instructional content</p>
+        </div>
+        
+        <div class="qr-container">
+            <div id="qrcode" class="qr-placeholder">
+                QR code will be generated automatically when deployed online
+            </div>
+            <div class="qr-text">Scan QR Code to Access</div>
+        </div>
+        
+        <div class="footer">
+            <p>Wash Care Video Selection System | © 2023</p>
+        </div>
+    </div>
+
+    <script>
+        // Redirect to specified URL
+        function redirectTo(url) {
+            // Add click animation
+            event.target.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                event.target.style.transform = '';
+                window.open(url, '_blank');
+            }, 200);
+        }
+        
+        // Page load actions
+        window.onload = function() {
+            // Add button animation effects
+            document.querySelectorAll('.language-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Try to generate QR code if possible
+            tryGenerateQRCode();
+        };
+        
+        // QR code generation - will only work when deployed online
+        function tryGenerateQRCode() {
+            // Check if we're running locally
+            if (window.location.protocol === 'file:') {
+                return; // Skip QR generation for local files
+            }
+            
+            // Dynamically load QR code script
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js';
+            script.onload = function() {
+                generateQRCode();
+            };
+            script.onerror = function() {
+                console.error('Failed to load QR code library');
+            };
+            document.head.appendChild(script);
+        }
+        
+        function generateQRCode() {
+            const currentUrl = window.location.href;
+            const qrElement = document.getElementById('qrcode');
+            
+            // Clear container
+            qrElement.innerHTML = '';
+            
+            // Generate QR code
+            try {
+                new QRCode(qrElement, {
+                    text: currentUrl,
+                    width: 170,
+                    height: 170,
+                    colorDark: "#1a237e",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (e) {
+                console.error('QR code generation failed:', e);
+                qrElement.innerHTML = '<div class="qr-placeholder">QR Generation Failed</div>';
+            }
+        }
+    </script>
+</body>
+</html>
